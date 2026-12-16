@@ -1,0 +1,19 @@
+首先进行编译：
+cd /home/example/Desktop/动态库劫持
+
+g++ -std=c++17 -Wall -Wextra -fPIC -shared \
+    file_protected.cpp \
+    -o libfilehook.so \
+    -ldl
+
+白名单文件访问成功：
+LD_PRELOAD="$PWD/libfilehook.so" \
+/usr/bin/cat /home/example/Desktop/study.txt
+
+白名单文件访问拒绝:
+LD_PRELOAD="$PWD/libfilehook.so" \
+/usr/bin/head /home/example/Desktop/study.txt
+
+非白名单文件访问：
+LD_PRELOAD="$PWD/libfilehook.so" \
+/usr/bin/head /home/example/Desktop/normal.txt

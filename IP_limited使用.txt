@@ -1,0 +1,61 @@
+首先进行编译：
+cd /home/example/Desktop/动态库劫持
+
+g++ -std=c++17 -Wall -Wextra -fPIC -shared \
+    IP_limited.cpp \
+    -o libconnect_hook.so \
+    -ldl
+
+验证本地：
+开三个终端：
+第一个：
+cd /home/example/Desktop
+python3 -m http.server 8080 --bind 127.0.0.1 （受限制）
+第二个：
+python3 -m http.server 8000 --bind 127.0.0.1 （未受限制）
+第三个：
+执行：
+LD_PRELOAD="$PWD/libconnect_hook.so" \
+curl -v --connect-timeout 5 http://127.0.0.1:8080 （受限IP）
+
+LD_PRELOAD="$PWD/libconnect_hook.so" \
+curl -v --connect-timeout 5 http://127.0.0.1:8000 （未受限IP）
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+浏览器演示：
+cd /home/example/Desktop/动态库劫持
+pkill -f '/opt/microsoft/msedge/msedge'
+LD_PRELOAD="$PWD/libconnecthook.so" /usr/bin/microsoft-edge-stable     --user-data-dir=/tmp/edge-hook-test     --disable-quic     --no-proxy-server     --new-window     https://1.1.1.1
+
+
+
+
+
+
+

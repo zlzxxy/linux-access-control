@@ -1,0 +1,18 @@
+
+# Local state and build products
+.env
+.env.local
+*.key
+*.p12
+*.pfx
+*.db
+*.log
+*.sqlite*
+*.o
+*.so*
+*.deb
+*.AppImage
+node_modules/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
